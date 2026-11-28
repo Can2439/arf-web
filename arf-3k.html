@@ -19,7 +19,7 @@
     <link rel="preload" href="assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="site.css?v=20261019-2">
   </head>
-  <body class="page-article page-product">
+  <body class="page-product">
     <a class="skip-link" href="#main">İçeriğe geç</a>
     <header class="site-header" data-header>
       <div class="wrap header-inner">
@@ -42,53 +42,136 @@
         </nav>
       </div>
     </header>
-    <main id="main">
+    <main id="main" class="p3k">
       <style>
-        .product-hero-img{display:block;width:100%;height:auto;margin:2rem 0 .5rem}
-        .product-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin:1.5rem 0}
-        .product-gallery figure{margin:0}
-        .product-gallery img{width:100%;height:auto;display:block}
-        .product-gallery figcaption,.render-note{font-size:.85rem;opacity:.7;margin-top:.4rem}
-        .spec-table{width:100%;border-collapse:collapse;margin:1rem 0}
-        .spec-table th,.spec-table td{text-align:left;padding:.55rem .4rem;border-bottom:1px solid rgba(255,255,255,.12);vertical-align:top}
-        .spec-table th{width:42%;font-weight:600}
+        .p3k{--g:var(--gutter)}
+        .p3k .wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--g)}
+        .p3k-hero{position:relative;overflow:hidden;padding:clamp(56px,8vw,112px) 0 clamp(40px,6vw,80px);border-bottom:1px solid var(--line)}
+        .p3k-hero:before{content:"";position:absolute;inset:-20% -10% auto auto;width:70vw;height:70vw;background:radial-gradient(closest-side,rgba(210,2,0,.16),transparent 70%);pointer-events:none}
+        .p3k-hero-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:center;position:relative}
+        .p3k-kicker{font-family:var(--font-mono);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--sense);display:flex;gap:.6rem;align-items:center}
+        .p3k-kicker:before{content:"";width:28px;height:1px;background:var(--sense)}
+        .p3k h1{font-family:var(--font-display);font-size:clamp(2.4rem,5.2vw,4.4rem);line-height:1.02;letter-spacing:-.03em;margin:.9rem 0 1.1rem}
+        .p3k h1 em{font-style:normal;color:var(--power-bright)}
+        .p3k-lead{color:var(--muted);font-size:clamp(1rem,1.3vw,1.15rem);line-height:1.6;max-width:34rem}
+        .p3k-status{display:inline-flex;align-items:center;gap:.5rem;margin-top:1.4rem;font-family:var(--font-mono);font-size:.78rem;color:var(--amber);border:1px solid rgba(224,168,74,.35);padding:.35rem .7rem;border-radius:999px}
+        .p3k-status i{width:7px;height:7px;border-radius:50%;background:var(--amber);box-shadow:0 0 10px var(--amber)}
+        .p3k-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.8rem}
+        .p3k-figure{margin:0;position:relative}
+        .p3k-figure img{width:100%;height:auto;display:block;filter:drop-shadow(0 40px 60px rgba(0,0,0,.55))}
+        .p3k-figure:after{content:"";position:absolute;left:8%;right:8%;bottom:2%;height:14%;background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent);z-index:-1}
+        .p3k-note{font-family:var(--font-mono);font-size:.72rem;color:var(--muted);opacity:.8;margin-top:.8rem;letter-spacing:.02em}
+        .p3k-stats{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+        .p3k-stat{padding:clamp(22px,3vw,36px) var(--g);border-right:1px solid var(--line)}
+        .p3k-stat:last-child{border-right:0}
+        .p3k-stat b{display:block;font-family:var(--font-display);font-size:clamp(1.6rem,3vw,2.4rem);letter-spacing:-.02em;color:var(--text)}
+        .p3k-stat span{font-family:var(--font-mono);font-size:.74rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
+        .p3k-sec{padding:clamp(64px,9vw,120px) 0;border-bottom:1px solid var(--line)}
+        .p3k-sec h2{font-family:var(--font-display);font-size:clamp(1.7rem,3vw,2.5rem);letter-spacing:-.02em;margin:.6rem 0 1rem}
+        .p3k-sec .p3k-lead{margin-bottom:2.4rem}
+        .p3k-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+        .p3k-card{background:var(--base);padding:clamp(22px,2.6vw,34px)}
+        .p3k-card small{font-family:var(--font-mono);color:var(--power-bright);font-size:.74rem;letter-spacing:.1em}
+        .p3k-card h3{font-family:var(--font-display);font-size:1.15rem;margin:.7rem 0 .5rem}
+        .p3k-card p{color:var(--muted);line-height:1.6;margin:0;font-size:.95rem}
+        .p3k-views{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2vw,28px)}
+        .p3k-view{margin:0;background:radial-gradient(120% 90% at 50% 40%,var(--raised),var(--screen));border:1px solid var(--line);padding:clamp(20px,3vw,40px);display:flex;flex-direction:column;justify-content:space-between;min-height:320px}
+        .p3k-view img{width:100%;height:auto;display:block;margin:auto 0}
+        .p3k-view figcaption{display:flex;justify-content:space-between;gap:1rem;margin-top:1.4rem;padding-top:1rem;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted)}
+        .p3k-view figcaption b{color:var(--text);font-weight:600}
+        .p3k-spec{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,5vw,80px)}
+        .p3k-table{width:100%;border-collapse:collapse;font-size:.98rem}
+        .p3k-table th,.p3k-table td{text-align:left;padding:1rem 0;border-bottom:1px solid var(--line);vertical-align:top}
+        .p3k-table th{width:38%;font-family:var(--font-mono);font-weight:400;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+        .p3k-cta{padding:clamp(56px,8vw,104px) 0;text-align:center;background:linear-gradient(180deg,transparent,rgba(210,2,0,.06))}
+        .p3k-cta h2{font-family:var(--font-display);font-size:clamp(1.6rem,3vw,2.4rem);margin:0 0 .8rem}
+        .p3k-cta p{color:var(--muted);margin:0 auto 1.6rem;max-width:36rem}
+        @media (max-width:900px){.p3k-hero-grid,.p3k-spec{grid-template-columns:1fr}.p3k-figure{order:-1}.p3k-cards{grid-template-columns:1fr}.p3k-views{grid-template-columns:1fr}.p3k-stats{grid-template-columns:1fr 1fr}.p3k-stat:nth-child(2){border-right:0}.p3k-stat:nth-child(-n+2){border-bottom:1px solid var(--line)}}
       </style>
-      <header class="article-header">
-        <div class="container">
-          <div class="article-meta"><span>Ürün</span><span>Güç elektroniği</span><span>Geliştirme aşamasında</span></div>
-          <h1>ARF-3K: 48 V DC / 3 kVA invertör</h1>
-          <p class="lead">48 V DC kritik güç sahaları için 19 inç rafa monte, 2U yüksekliğinde, saf sinüs çıkışlı invertör. Telekom ve enerji/endüstriyel panolar birincil, karavan ve mobil uygulamalar ikincil hedef alanıdır.</p>
-          <img class="product-hero-img" src="assets/media/arf3k/arf3k-on-34.webp" width="1920" height="844" alt="ARF-3K invertörün önden üç çeyrek açılı 3B tasarım görseli" fetchpriority="high">
-          <p class="render-note">3B tasarım görselidir; ürün geliştirme aşamasındadır.</p>
+
+      <section class="p3k-hero">
+        <div class="wrap p3k-hero-grid">
+          <div>
+            <div class="p3k-kicker">Ürün · Güç elektroniği</div>
+            <h1>ARF-3K<br><em>48 V DC</em> → 230 V AC</h1>
+            <p class="p3k-lead">Kritik güç sahaları için 19 inç rafa monte, 2U yüksekliğinde, 3 kVA saf sinüs invertör. Telekom, enerji ve endüstriyel panolar için tasarlandı; karavan ve mobil uygulamalara da uyumlu.</p>
+            <div class="p3k-status"><i></i>Geliştirme aşamasında</div>
+            <div class="p3k-actions">
+              <a class="button button-primary" href="mailto:info@arftech.tr?subject=ARF-3K%20pilot%20uygulama">Pilot uygulama talebi</a>
+              <a class="button button-quiet" href="#teknik">Teknik özellikler</a>
+            </div>
+          </div>
+          <figure class="p3k-figure">
+            <img src="assets/media/arf3k/arf3k-on-34.webp" width="1920" height="844" alt="ARF-3K invertörün önden üç çeyrek açılı 3B tasarım görseli" fetchpriority="high">
+            <figcaption class="p3k-note">3B tasarım görseli · nihai üründe değişiklik olabilir</figcaption>
+          </figure>
         </div>
-      </header>
-      <div class="container article-shell">
-        <article class="article-body">
-          <h2>Teknik özet</h2>
-          <table class="spec-table">
+      </section>
+
+      <div class="p3k-stats wrap" style="padding:0">
+        <div class="p3k-stat"><b>3 kVA</b><span>Çıkış gücü</span></div>
+        <div class="p3k-stat"><b>48 V</b><span>DC giriş</span></div>
+        <div class="p3k-stat"><b>2U</b><span>19 inç raf</span></div>
+        <div class="p3k-stat"><b>230 V</b><span>Saf sinüs · tek faz</span></div>
+      </div>
+
+      <section class="p3k-sec">
+        <div class="wrap">
+          <div class="p3k-kicker">Tasarım yaklaşımı</div>
+          <h2>Sahada çalışmak için tasarlandı.</h2>
+          <p class="p3k-lead">48 V DC altyapısı olan sahalarda kesintisiz AC beslemeye ihtiyaç duyan ekipmanlar için kompakt, servis edilebilir bir güç dönüşüm birimi.</p>
+          <div class="p3k-cards">
+            <div class="p3k-card"><small>01</small><h3>Rafa monte, kompakt</h3><p>Standart 19 inç kabinlere 2U yükseklikte yerleşir; ön panelden durum izlenir, bağlantılar arka panelde toplanır.</p></div>
+            <div class="p3k-card"><small>02</small><h3>Önden arkaya soğutma</h3><p>Fanlı hava akışı ön ve arka paneldeki ızgaralardan geçer; kabin içi sıcak/soğuk koridor düzenine uygundur.</p></div>
+            <div class="p3k-card"><small>03</small><h3>Kritik güç odaklı</h3><p>Telekom ve enerji sahalarının 48 V DC akü altyapısından temiz, saf sinüs 230 V AC üretir.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="p3k-sec">
+        <div class="wrap">
+          <div class="p3k-kicker">Görünüm</div>
+          <h2>Ön ve arka panel</h2>
+          <div class="p3k-views">
+            <figure class="p3k-view">
+              <img src="assets/media/arf3k/arf3k-on.webp" width="1920" height="375" alt="ARF-3K ön panel görünümü" loading="lazy">
+              <figcaption><b>Ön panel</b><span>Durum LED'leri · haberleşme konnektörü · havalandırma</span></figcaption>
+            </figure>
+            <figure class="p3k-view">
+              <img src="assets/media/arf3k/arf3k-arka-34.webp" width="1571" height="573" alt="ARF-3K arka panel görünümü" loading="lazy">
+              <figcaption><b>Arka panel</b><span>DC güç girişi · IEC C19 AC çıkış · sinyal</span></figcaption>
+            </figure>
+          </div>
+          <p class="p3k-note">Tüm görseller 3B tasarım görselidir.</p>
+        </div>
+      </section>
+
+      <section class="p3k-sec" id="teknik">
+        <div class="wrap p3k-spec">
+          <div>
+            <div class="p3k-kicker">Teknik özet</div>
+            <h2>Özellikler</h2>
+            <p class="p3k-lead">Değerler tasarım hedefleridir; ölçüm ve sertifikasyon sonuçları prototip doğrulamasından sonra yayımlanacaktır.</p>
+          </div>
+          <table class="p3k-table">
             <tr><th>DC giriş</th><td>48 V nominal</td></tr>
             <tr><th>Çıkış gücü</th><td>3 kVA</td></tr>
             <tr><th>AC çıkış</th><td>230 V, tek faz, saf sinüs</td></tr>
-            <tr><th>Mekanik</th><td>19 inç raf, 2U, siyah eloksal ön/arka panel</td></tr>
+            <tr><th>Mekanik</th><td>19 inç raf, 2U · siyah eloksal ön ve arka panel</td></tr>
             <tr><th>Soğutma</th><td>Fanlı, önden arkaya hava akışı</td></tr>
-            <tr><th>Bağlantılar</th><td>Önde haberleşme konnektörü ve durum LED'leri; arkada DC güç konnektörü, IEC C19 AC çıkış ve sinyal klemensi</td></tr>
+            <tr><th>Ön panel</th><td>Durum LED'leri, haberleşme konnektörü</td></tr>
+            <tr><th>Arka panel</th><td>DC güç konnektörü, IEC C19 AC çıkış, sinyal klemensi</td></tr>
           </table>
-          <h2>Görseller</h2>
-          <div class="product-gallery">
-            <figure>
-              <img src="assets/media/arf3k/arf3k-on.webp" width="1920" height="375" alt="ARF-3K ön panel görünümü" loading="lazy">
-              <figcaption>Ön panel: logo, durum LED'leri, haberleşme konnektörü ve havalandırma ızgaraları.</figcaption>
-            </figure>
-            <figure>
-              <img src="assets/media/arf3k/arf3k-arka-34.webp" width="1571" height="573" alt="ARF-3K arka panelin üç çeyrek açılı görünümü" loading="lazy">
-              <figcaption>Arka panel: DC güç girişi, AC çıkış prizi ve sinyal bağlantıları.</figcaption>
-            </figure>
-          </div>
-          <p class="render-note">Tüm görseller 3B tasarım görselidir; nihai üründe değişiklik olabilir.</p>
-          <h2>İletişim</h2>
-          <p>Pilot uygulama ve iş birliği için <a href="mailto:info@arftech.tr">info@arftech.tr</a> adresine yazabilirsiniz.</p>
-        </article>
-      </div>
+        </div>
+      </section>
+
+      <section class="p3k-cta">
+        <div class="wrap">
+          <h2>Pilot uygulama ve iş birliği</h2>
+          <p>ARF-3K'yı sahanızda değerlendirmek veya teknik detayları konuşmak için bize ulaşın.</p>
+          <a class="button button-primary" href="mailto:info@arftech.tr?subject=ARF-3K">info@arftech.tr</a>
+        </div>
+      </section>
     </main>
     <footer class="site-footer">
       <div class="wrap footer-grid">
