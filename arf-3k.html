@@ -96,9 +96,16 @@
         .p3k-status i{animation:p3kPulse 2.4s ease-in-out infinite}
         @keyframes p3kPulse{0%,100%{opacity:1}50%{opacity:.35}}
         @media (prefers-reduced-motion:reduce){.p3k [data-reveal]{opacity:1;transform:none;transition:none}.p3k-figure img,.p3k-status i{animation:none}}
-        .p3k-video{width:100%;height:auto;display:block;-webkit-mask-image:radial-gradient(ellipse 72% 70% at 50% 50%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 72% 70% at 50% 50%,#000 55%,transparent 100%)}
-        .p3k-video-fig{overflow:hidden}.p3k-video{transform:scale(1.3);transform-origin:50% 50%}
+        .p3k-video{width:100%;height:auto;display:block;-webkit-mask-image:radial-gradient(ellipse 60% 75% at 50% 50%,#000 60%,transparent 100%);mask-image:radial-gradient(ellipse 60% 75% at 50% 50%,#000 60%,transparent 100%)}
+        .p3k-video-fig{overflow:hidden}
         .p3k-video-fig:after{display:none}
+        .p3k-cine{position:relative;background:#000;border-bottom:1px solid var(--line)}
+        .p3k-cine-video{display:block;width:100%;height:auto;max-height:78vh;object-fit:cover;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 86%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 86%,transparent 100%)}
+        .p3k-cine:before,.p3k-cine:after{content:"";position:absolute;top:0;bottom:0;width:12%;z-index:1;pointer-events:none}
+        .p3k-cine:before{left:0;background:linear-gradient(90deg,var(--base),transparent)}
+        .p3k-cine:after{right:0;background:linear-gradient(270deg,var(--base),transparent)}
+        .p3k-cine{background:var(--base)}
+        .p3k-cine-note{position:absolute;right:var(--gutter);bottom:.6rem;margin:0;z-index:2}
       </style>
 
       <section class="p3k-hero">
@@ -113,14 +120,20 @@
               <a class="button button-quiet" href="#teknik">Teknik özellikler</a>
             </div>
           </div>
-          <figure class="p3k-figure p3k-video-fig" data-reveal data-reveal-d="1">
-            <video class="p3k-video" autoplay muted loop playsinline preload="metadata" poster="assets/media/arf3k/arf3k-360-poster.webp" width="1280" height="720" aria-label="ARF-3K invertörün 360 derece dönen 3B tasarım animasyonu">
-              <source src="assets/media/arf3k/arf3k-360.webm" type="video/webm">
-              <source src="assets/media/arf3k/arf3k-360.mp4" type="video/mp4">
-            </video>
-            <figcaption class="p3k-note">3B tasarım animasyonu · nihai üründe değişiklik olabilir</figcaption>
+          <figure class="p3k-figure" data-reveal data-reveal-d="1">
+            <img src="assets/media/arf3k/arf3k-on-34.webp" width="1920" height="844" alt="ARF-3K invertörün önden üç çeyrek açılı 3B tasarım görseli" fetchpriority="high">
+            <figcaption class="p3k-note">3B tasarım görseli · nihai üründe değişiklik olabilir</figcaption>
           </figure>
         </div>
+      </section>
+
+
+      <section class="p3k-cine" aria-label="ARF-3K 360 derece animasyon">
+        <video class="p3k-cine-video" autoplay muted loop playsinline preload="metadata" poster="assets/media/arf3k/arf3k-360-poster.webp?v=2" width="1600" height="670" aria-label="ARF-3K invertörün 360 derece dönen 3B tasarım animasyonu">
+          <source src="assets/media/arf3k/arf3k-360.webm?v=2" type="video/webm">
+          <source src="assets/media/arf3k/arf3k-360.mp4?v=2" type="video/mp4">
+        </video>
+        <p class="p3k-note p3k-cine-note">3B tasarım animasyonu</p>
       </section>
 
       <div class="p3k-stats wrap" style="padding:0">
@@ -203,7 +216,7 @@
         (function(){
           var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
           var els=document.querySelectorAll('.p3k [data-reveal]');
-          var v=document.querySelector('.p3k-video');if(v&&rm){v.removeAttribute('autoplay');v.pause();}
+          var v=document.querySelector('.p3k-cine-video');if(v&&rm){v.removeAttribute('autoplay');v.pause();}
           if(rm||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('is-in')});return;}
           var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target);}})},{threshold:.15});
           els.forEach(function(e){io.observe(e)});
