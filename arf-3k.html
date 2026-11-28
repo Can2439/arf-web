@@ -87,6 +87,14 @@
         .p3k-cta h2{font-family:var(--font-display);font-size:clamp(1.6rem,3vw,2.4rem);margin:0 0 .8rem}
         .p3k-cta p{color:var(--muted);margin:0 auto 1.6rem;max-width:36rem}
         @media (max-width:900px){.p3k-hero-grid,.p3k-spec{grid-template-columns:1fr}.p3k-figure{order:-1}.p3k-cards{grid-template-columns:1fr}.p3k-views{grid-template-columns:1fr}.p3k-stats{grid-template-columns:1fr 1fr}.p3k-stat:nth-child(2){border-right:0}.p3k-stat:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+        .p3k [data-reveal]{opacity:0;transform:translateY(24px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+        .p3k [data-reveal].is-in{opacity:1;transform:none}
+        .p3k [data-reveal-d="1"]{transition-delay:.12s}.p3k [data-reveal-d="2"]{transition-delay:.24s}.p3k [data-reveal-d="3"]{transition-delay:.36s}
+        .p3k-figure img{animation:p3kFloat 7s ease-in-out infinite}
+        @keyframes p3kFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+        .p3k-status i{animation:p3kPulse 2.4s ease-in-out infinite}
+        @keyframes p3kPulse{0%,100%{opacity:1}50%{opacity:.35}}
+        @media (prefers-reduced-motion:reduce){.p3k [data-reveal]{opacity:1;transform:none;transition:none}.p3k-figure img,.p3k-status i{animation:none}}
       </style>
 
       <section class="p3k-hero">
@@ -101,7 +109,7 @@
               <a class="button button-quiet" href="#teknik">Teknik özellikler</a>
             </div>
           </div>
-          <figure class="p3k-figure">
+          <figure class="p3k-figure" data-reveal data-reveal-d="1">
             <img src="assets/media/arf3k/arf3k-on-34.webp" width="1920" height="844" alt="ARF-3K invertörün önden üç çeyrek açılı 3B tasarım görseli" fetchpriority="high">
             <figcaption class="p3k-note">3B tasarım görseli · nihai üründe değişiklik olabilir</figcaption>
           </figure>
@@ -109,10 +117,10 @@
       </section>
 
       <div class="p3k-stats wrap" style="padding:0">
-        <div class="p3k-stat"><b>3 kVA</b><span>Çıkış gücü</span></div>
-        <div class="p3k-stat"><b>48 V</b><span>DC giriş</span></div>
+        <div class="p3k-stat"><b data-count="3" data-suffix=" kVA">3 kVA</b><span>Çıkış gücü</span></div>
+        <div class="p3k-stat"><b data-count="48" data-suffix=" V">48 V</b><span>DC giriş</span></div>
         <div class="p3k-stat"><b>2U</b><span>19 inç raf</span></div>
-        <div class="p3k-stat"><b>230 V</b><span>Saf sinüs · tek faz</span></div>
+        <div class="p3k-stat"><b data-count="230" data-suffix=" V">230 V</b><span>Saf sinüs · tek faz</span></div>
       </div>
 
       <section class="p3k-sec">
@@ -121,9 +129,9 @@
           <h2>Sahada çalışmak için tasarlandı.</h2>
           <p class="p3k-lead">48 V DC altyapısı olan sahalarda kesintisiz AC beslemeye ihtiyaç duyan ekipmanlar için kompakt, servis edilebilir bir güç dönüşüm birimi.</p>
           <div class="p3k-cards">
-            <div class="p3k-card"><small>01</small><h3>Rafa monte, kompakt</h3><p>Standart 19 inç kabinlere 2U yükseklikte yerleşir; ön panelden durum izlenir, bağlantılar arka panelde toplanır.</p></div>
-            <div class="p3k-card"><small>02</small><h3>Önden arkaya soğutma</h3><p>Fanlı hava akışı ön ve arka paneldeki ızgaralardan geçer; kabin içi sıcak/soğuk koridor düzenine uygundur.</p></div>
-            <div class="p3k-card"><small>03</small><h3>Kritik güç odaklı</h3><p>Telekom ve enerji sahalarının 48 V DC akü altyapısından temiz, saf sinüs 230 V AC üretir.</p></div>
+            <div class="p3k-card" data-reveal><small>01</small><h3>Rafa monte, kompakt</h3><p>Standart 19 inç kabinlere 2U yükseklikte yerleşir; ön panelden durum izlenir, bağlantılar arka panelde toplanır.</p></div>
+            <div class="p3k-card" data-reveal data-reveal-d="1"><small>02</small><h3>Önden arkaya soğutma</h3><p>Fanlı hava akışı ön ve arka paneldeki ızgaralardan geçer; kabin içi sıcak/soğuk koridor düzenine uygundur.</p></div>
+            <div class="p3k-card" data-reveal data-reveal-d="2"><small>03</small><h3>Kritik güç odaklı</h3><p>Telekom ve enerji sahalarının 48 V DC akü altyapısından temiz, saf sinüs 230 V AC üretir.</p></div>
           </div>
         </div>
       </section>
@@ -133,11 +141,11 @@
           <div class="p3k-kicker">Görünüm</div>
           <h2>Ön ve arka panel</h2>
           <div class="p3k-views">
-            <figure class="p3k-view">
+            <figure class="p3k-view" data-reveal>
               <img src="assets/media/arf3k/arf3k-on.webp" width="1920" height="375" alt="ARF-3K ön panel görünümü" loading="lazy">
               <figcaption><b>Ön panel</b><span>Durum LED'leri · haberleşme konnektörü · havalandırma</span></figcaption>
             </figure>
-            <figure class="p3k-view">
+            <figure class="p3k-view" data-reveal data-reveal-d="1">
               <img src="assets/media/arf3k/arf3k-arka-34.webp" width="1571" height="573" alt="ARF-3K arka panel görünümü" loading="lazy">
               <figcaption><b>Arka panel</b><span>DC güç girişi · IEC C19 AC çıkış · sinyal</span></figcaption>
             </figure>
@@ -153,7 +161,7 @@
             <h2>Özellikler</h2>
             <p class="p3k-lead">Değerler tasarım hedefleridir; ölçüm ve sertifikasyon sonuçları prototip doğrulamasından sonra yayımlanacaktır.</p>
           </div>
-          <table class="p3k-table">
+          <table class="p3k-table" data-reveal>
             <tr><th>DC giriş</th><td>48 V nominal</td></tr>
             <tr><th>Çıkış gücü</th><td>3 kVA</td></tr>
             <tr><th>AC çıkış</th><td>230 V, tek faz, saf sinüs</td></tr>
@@ -172,6 +180,21 @@
           <a class="button button-primary" href="mailto:info@arftech.tr?subject=ARF-3K">info@arftech.tr</a>
         </div>
       </section>
+      <script>
+        (function(){
+          var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+          var els=document.querySelectorAll('.p3k [data-reveal]');
+          if(rm||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('is-in')});return;}
+          var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target);}})},{threshold:.15});
+          els.forEach(function(e){io.observe(e)});
+          var cs=document.querySelectorAll('.p3k [data-count]');
+          var co=new IntersectionObserver(function(en){en.forEach(function(e){if(!e.isIntersecting)return;co.unobserve(e.target);
+            var el=e.target,n=+el.dataset.count,suf=el.dataset.suffix||'',t0=null;
+            function f(t){t0=t0||t;var k=Math.min(1,(t-t0)/1200);el.textContent=Math.round(n*(1-Math.pow(1-k,3)))+suf;if(k<1)requestAnimationFrame(f)}
+            requestAnimationFrame(f)})},{threshold:.6});
+          cs.forEach(function(e){co.observe(e)});
+        })();
+      </script>
     </main>
     <footer class="site-footer">
       <div class="wrap footer-grid">
