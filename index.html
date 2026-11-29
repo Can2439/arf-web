@@ -56,17 +56,56 @@
         </button>
 
         <nav class="site-nav" id="site-nav" aria-label="Ana menü">
-          <a href="#mimari">Mimari</a>
-          <a href="#teknolojik-odak">Teknolojik odak</a>
-          <a href="#misyon">Misyon</a>
-          <a href="#teknik-yazilar">Teknik yazılar</a>
           <a href="arf-3k.html">ARF-3K</a>
+          <a href="kurumsal.html">Kurumsal</a>
+          <a href="teknoloji-alanlari.html">Teknoloji alanları</a>
+          <a href="arastirma-ip.html">Araştırma &amp; IP</a>
+          <a href="yazilar.html">Çalışmalar</a>
           <a class="nav-cta" href="#iletisim">İletişim</a>
         </nav>
       </div>
     </header>
 
     <main id="main">
+      <!-- Öne çıkan ürün: ARF-3K -->
+      <section class="home-p3k" aria-labelledby="home-p3k-title">
+        <style>
+          .home-p3k{position:relative;overflow:hidden;background:var(--base);border-bottom:1px solid var(--line);padding:clamp(28px,4vw,64px) 0}
+          .home-p3k-grid{padding:0 0 0 max(var(--gutter),calc((100vw - var(--wrap))/2));display:grid;grid-template-columns:minmax(320px,5fr) minmax(0,9fr);align-items:center;gap:0}
+          .home-p3k-copy{position:relative;z-index:2;padding-right:1rem}
+          .home-p3k-kicker{font-family:var(--font-mono);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--sense);display:flex;gap:.6rem;align-items:center}
+          .home-p3k-kicker:before{content:"";width:28px;height:1px;background:var(--sense)}
+          .home-p3k h2{font-family:var(--font-display);font-size:clamp(2.1rem,4.2vw,3.8rem);line-height:1.04;letter-spacing:-.03em;margin:.8rem 0 1rem}
+          .home-p3k h2 em{font-style:normal;color:var(--power-bright)}
+          .home-p3k h2 span{white-space:nowrap}
+          .home-p3k p{color:var(--muted);max-width:26rem;line-height:1.6;margin:0 0 1.6rem}
+          .home-p3k-actions{display:flex;flex-wrap:wrap;gap:.8rem}
+          .home-p3k-media{position:relative;margin:0}
+          .home-p3k video{display:block;width:100%;height:auto;-webkit-mask-image:radial-gradient(ellipse 66% 80% at 52% 50%,#000 60%,transparent 100%);mask-image:radial-gradient(ellipse 66% 80% at 52% 50%,#000 60%,transparent 100%)}
+          .home-p3k-note{position:absolute;right:var(--gutter);bottom:0;font-family:var(--font-mono);font-size:.72rem;color:var(--muted);opacity:.8;margin:0}
+          @media (max-width:900px){.home-p3k-grid{grid-template-columns:1fr;padding:0}.home-p3k-media{order:-1}.home-p3k-copy{padding:1.2rem var(--gutter) 0}.home-p3k video{-webkit-mask-image:none;mask-image:none}}
+        </style>
+        <div class="home-p3k-grid">
+          <div class="home-p3k-copy">
+            <div class="home-p3k-kicker">Yeni ürün · Geliştirme aşamasında</div>
+            <h2 id="home-p3k-title">ARF-3K<br><span><em>48 V DC</em> → 230 V AC</span></h2>
+            <p>Kritik güç sahaları için 19 inç, 2U, 3 kVA saf sinüs invertör.</p>
+            <div class="home-p3k-actions">
+              <a class="button button-primary" href="arf-3k.html">Ürünü incele</a>
+              <a class="button button-quiet" href="mailto:info@arftech.tr?subject=ARF-3K%20pilot%20uygulama">Pilot uygulama talebi</a>
+            </div>
+          </div>
+          <figure class="home-p3k-media">
+            <video autoplay muted loop playsinline preload="metadata" poster="assets/media/arf3k/arf3k-360-poster.webp?v=3" width="1600" height="670" aria-label="ARF-3K invertörün dönen 3B tasarım animasyonu">
+              <source src="assets/media/arf3k/arf3k-360.webm?v=3" type="video/webm">
+              <source src="assets/media/arf3k/arf3k-360.mp4?v=3" type="video/mp4">
+            </video>
+            <figcaption class="home-p3k-note">3B tasarım animasyonu</figcaption>
+          </figure>
+        </div>
+        <script>(function(){if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){var v=document.querySelector('.home-p3k video');if(v){v.removeAttribute('autoplay');v.pause();}}})();</script>
+      </section>
+
       <!-- Hero -->
       <section class="hero" aria-labelledby="hero-title">
         <div class="wrap hero-grid">
@@ -333,6 +372,7 @@
         </div>
         <nav class="footer-nav" aria-label="Alt menü">
           <h2 class="footer-title">Sayfalar</h2>
+          <a href="arf-3k.html">ARF-3K</a>
           <a href="kurumsal.html">Kurumsal</a>
           <a href="teknoloji-alanlari.html">Teknoloji alanları</a>
           <a href="arastirma-ip.html">Araştırma &amp; IP</a>
